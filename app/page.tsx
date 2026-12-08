@@ -4,6 +4,7 @@ import TvPlayer from "./components/TvPlayer";
 import DocAccordion from "./components/DocAccordion";
 import ScrollWords from "./components/ScrollWords";
 import Twist from "./components/Twist";
+import HeroPin from "./components/HeroPin";
 import SwotStack from "./components/SwotStack";
 import {
   contact,
@@ -40,6 +41,7 @@ export default function Home() {
   return (
     <main>
       {/* ---------- HERO ---------- */}
+      <HeroPin>
       <section className="hero">
         <Image src="/images/blossom-hero.jpg" alt="A banana blossom hanging below a bunch of green bananas" fill priority className="hero-bg" sizes="100vw" />
         <div className="hero-shade" />
@@ -62,8 +64,10 @@ export default function Home() {
         <div className="hero-copy" id="top">
           <p className="eyebrow light">Banana blossom &amp; monggo patty</p>
           <h1>
-            Healthy, <em>not</em>
-            <br /> guilty.
+            <span className="hl"><span style={{ "--d": "0.15s" } as React.CSSProperties}>Healthy,</span></span>{" "}
+            <span className="hl"><span style={{ "--d": "0.3s" } as React.CSSProperties}><em>not</em></span></span>
+            <br />
+            <span className="hl"><span style={{ "--d": "0.45s" } as React.CSSProperties}>guilty.</span></span>
           </h1>
           <p className="hero-sub">
             Golden, crispy and plant-based. Puso ng saging and monggo, made into a patty you can enjoy without a second
@@ -77,26 +81,39 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero-plate" data-reveal>
-          <svg className="plate-ring" viewBox="0 0 200 200" aria-hidden>
-            <defs>
-              <path id="pr" d="M100 100m-92 0a92 92 0 1 1 184 0a92 92 0 1 1 -184 0" />
-            </defs>
-            <text>
-              <textPath href="#pr" textLength="570">GOLDEN · CRISPY · PLANT-BASED · PUSO NG SAGING · MONGGO ·</textPath>
-            </text>
-          </svg>
-          <div className="plate-photo">
-            <Image src="/images/patty-sizzle.jpg" alt="Three banana blossom and monggo patties sizzling golden in a pan" fill priority sizes="(max-width: 1000px) 80vw, 36vw" />
-          </div>
-          <div className="glass plate-stat">
-            <div className="ring" style={{ "--p": 88 } as React.CSSProperties}>
-              <span>88%</span>
+        <div className="hero-plate">
+          <div className="plate-in">
+            <svg className="plate-ring" viewBox="0 0 200 200" aria-hidden>
+              <defs>
+                <path id="pr" d="M100 100m-92 0a92 92 0 1 1 184 0a92 92 0 1 1 -184 0" />
+              </defs>
+              <text>
+                <textPath href="#pr" textLength="570">GOLDEN · CRISPY · PLANT-BASED · PUSO NG SAGING · MONGGO ·</textPath>
+              </text>
+            </svg>
+            <div className="plate-photo">
+              <Image src="/images/patty-sizzle.jpg" alt="Three banana blossom and monggo patties sizzling golden in a pan" fill priority sizes="(max-width: 1000px) 80vw, 36vw" />
             </div>
-            <p className="glass-s">of tasters would eat it again</p>
+            <div className="glass plate-stat">
+              <div className="ring" style={{ "--p": 88 } as React.CSSProperties}>
+                <span>88%</span>
+              </div>
+              <p className="glass-s">of tasters would eat it again</p>
+            </div>
           </div>
+          {[...heroIngredients, ...ingredients].map((g, i) => (
+            <span className="orbit" key={g.name} style={{ "--a": `${i * 36 - 72}deg`, "--k": i } as React.CSSProperties} aria-hidden>
+              <b>{g.name}</b>
+              <small>{g.en}</small>
+            </span>
+          ))}
         </div>
+
+        <p className="hero-final" aria-hidden>
+          Ten honest ingredients. <em>One golden patty.</em>
+        </p>
       </section>
+      </HeroPin>
 
       <div className="marquee" aria-hidden>
         <div className="marquee-track">
@@ -426,6 +443,11 @@ export default function Home() {
             <p className="muted-light">{contact.place}</p>
           </div>
           <div className="contact-links">
+            <a href={contact.facebook} target="_blank" rel="noopener" className="contact-link">
+              <span>Facebook</span>
+              Banana Blawsome Spice Co.
+              <Arrow />
+            </a>
             <a href={`mailto:${contact.email}`} className="contact-link">
               <span>Email</span>
               {contact.email}
@@ -468,6 +490,9 @@ export default function Home() {
               <a href="#ingredients">Ingredients</a>
               <a href="#research">Research</a>
               <a href="#buy">Where to buy</a>
+              <a href={contact.facebook} target="_blank" rel="noopener">
+                Facebook
+              </a>
             </p>
           </div>
         </div>

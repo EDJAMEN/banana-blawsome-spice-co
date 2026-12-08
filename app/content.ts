@@ -4,6 +4,7 @@ export const contact = {
   email: "bananablawsomespiceco@gmail.com",
   phone: "09816521397",
   place: "Central Mindanao University, Musuan, Maramag, Bukidnon",
+  facebook: "https://www.facebook.com/people/Banana-Blawsome-Spice-Co/61588135267830/",
 };
 
 export const heroIngredients = [

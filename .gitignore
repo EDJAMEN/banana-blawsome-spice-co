@@ -1,0 +1,6 @@
+node_modules
+.next
+next-env.d.ts
+
+# raw 176 MB original exceeds GitHub 100 MB limit; site uses public/media/tv-commercial.mp4
+assets/TV COMMERCIAL.mp4

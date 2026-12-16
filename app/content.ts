@@ -140,7 +140,7 @@ export const docs = [
     file: "market-research",
     title: "Market Research",
     desc: "Market potential of barbecue-flavored banana blossom patties across packaging types and weights. Survey of 50 respondents in Maramag, Bukidnon.",
-    pages: 59,
+    pages: 55,
     date: "Dec 11, 2026",
   },
 ];

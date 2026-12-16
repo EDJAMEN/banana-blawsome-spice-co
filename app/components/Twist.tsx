@@ -116,7 +116,7 @@ export default function Twist({ packs, picks, stats }: { packs: Pack[]; picks: S
               Bigger packs, <em>smoky</em> flavor.
             </h2>
             <p className="muted-light">
-              Our 59-page market research was not about the tub you just saw. It tested what comes next: a
+              Our 55-page market research was not about the tub you just saw. It tested what comes next: a
               barbecue-flavored banana blossom patty in bigger packs for families and resellers. We asked 50 people in
               Maramag, Bukidnon what they would pay and how they want it packed.
             </p>
